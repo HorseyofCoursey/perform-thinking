@@ -26,7 +26,7 @@ $(BUILD_DIR)/determination : determination.cob $(MODULES) $(COPYBOOKS)
 	$(COBC) $(COBC_FLAGS) -o $@ determination.cob $(MODULES)
 
 semeion.data : semeion.data.bz2
-	bunzip2 -k $<
+	bunzip2 -c $< > $@
 
 .PHONY : review
 review : $(BUILD_DIR)/review
